@@ -649,7 +649,7 @@
         <div class="logo serif">天一剧场</div>
       </div>
       <div class="search-box" onclick="showToast('当前仅上线《三国吕布传》')">🔍 搜索：三国吕布传</div>
-      <button class="vip-pill" id="topVipBtn" onclick="openPayModal()">开通VIP</button>
+      <button class="vip-pill" id="topVipBtn" onclick="handleWatch()">限时免费</button>
     </div>
     <div class="tabs">
       <div class="tab">典藏精选</div>
@@ -663,12 +663,12 @@
   <!-- 史诗焦点大图 -->
   <div class="hero" onclick="handleWatch()">
     <img class="hero-cover-img" src="./lvbu_cover.jpg" alt="三国吕布传" />
-    <div class="hero-badge">天一独播 · 史诗巨制</div>
+    <div class="hero-badge">天一独播 · 限时免费</div>
     <h2 class="serif">三国吕布传</h2>
     <p>虎牢关前战群雄 · 乱世枭雄传奇 | 全集高清上线</p>
     <div class="hero-actions">
       <button class="hero-btn">▶ 立即观剧</button>
-      <span class="hero-meta">¥10 开通天一VIP畅看全集</span>
+      <span class="hero-meta">限时免费畅看《三国吕布传》</span>
     </div>
   </div>
 
@@ -684,11 +684,11 @@
       <div class="poster live">
         <img class="poster-img" src="./lvbu_cover.jpg" alt="三国吕布传" />
         <div class="poster-overlay"></div>
-        <span class="tag-vip" id="cardVipTag">VIP 10元</span>
+        <span class="tag-vip" id="cardVipTag">限免</span>
         <span class="tag-ep">全集</span>
       </div>
       <div class="drama-name">三国吕布传</div>
-      <div class="drama-desc">历史史诗 · 会员专享</div>
+      <div class="drama-desc">历史史诗 · 限时免费</div>
     </div>
 
     <!-- 史诗风格占位剧位 -->
@@ -738,8 +738,8 @@
   <div class="bottom-nav">
     <div class="nav-item active">天一首页</div>
     <div class="nav-item" onclick="handleWatch()">热播正剧</div>
-    <div class="nav-item" onclick="openPayModal()">VIP会员</div>
-    <div class="nav-item" onclick="showToast('天一VIP状态：' + (isVip ? '已开通' : '未开通'))">我的</div>
+    <div class="nav-item" onclick="handleWatch()">限免观看</div>
+    <div class="nav-item" onclick="showToast(FREE_MODE ? '当前限时免费观看中' : '天一VIP状态：' + (isVip ? '已开通' : '未开通'))">我的</div>
   </div>
 </div>
 
@@ -803,10 +803,16 @@
 <div class="toast" id="toast"></div>
 
 <script>
+  const FREE_MODE = true; // 设为 true 时关闭付费弹窗，全员免费观看；改回 false 即恢复10元付费
   const VALID_CODE = "LB2026";
-  let isVip = localStorage.getItem("lvbu_vip") === "1";
+  let isVip = FREE_MODE || localStorage.getItem("lvbu_vip") === "1";
 
   function syncVipUI() {
+    if (FREE_MODE) {
+      document.getElementById("topVipBtn").innerText = "限时免费";
+      document.getElementById("cardVipTag").innerText = "限免";
+      return;
+    }
     if (isVip) {
       document.getElementById("topVipBtn").innerText = "已开通VIP";
       document.getElementById("cardVipTag").innerText = "已解锁";
@@ -815,7 +821,7 @@
   syncVipUI();
 
   function handleWatch() {
-    if (isVip) {
+    if (FREE_MODE || isVip) {
       document.getElementById("playerModal").classList.add("show");
     } else {
       openPayModal();
