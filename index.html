@@ -186,6 +186,18 @@
     right: 8px;
     border-width: 0 2px 2px 0;
   }
+  .hero-cover-img {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 58%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.65) 38%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.65) 38%, #000 100%);
+  }
   .hero-mountains {
     position: absolute;
     inset: 0;
@@ -322,12 +334,26 @@
     text-align: center;
   }
   .poster.live {
-    background:
-      radial-gradient(circle at 50% 25%, rgba(212, 43, 47, 0.4), transparent 60%),
-      linear-gradient(165deg, #3c1116 0%, #1d1219 55%, #0e0e14 100%);
+    background: #140c10;
     border: 1px solid rgba(230, 190, 112, 0.55);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    padding: 0;
   }
+  .poster-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 12%;
+    display: block;
+  }
+  .poster-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.1) 45%, rgba(12,6,8,0.86) 100%);
+    pointer-events: none;
+  }
+  .poster .tag-vip { z-index: 2; }
+  .poster .tag-ep { z-index: 2; }
   .poster .tag-vip {
     position: absolute;
     top: 6px;
@@ -636,13 +662,8 @@
 
   <!-- 史诗焦点大图 -->
   <div class="hero" onclick="handleWatch()">
-    <svg class="hero-mountains" viewBox="0 0 460 220" preserveAspectRatio="none">
-      <path d="M0,220 L0,165 L55,120 L110,150 L175,90 L245,145 L320,85 L395,135 L460,105 L460,220 Z" fill="#000000"/>
-      <path d="M0,220 L0,185 L85,150 L150,175 L230,130 L315,172 L405,142 L460,168 L460,220 Z" fill="#09070b"/>
-    </svg>
+    <img class="hero-cover-img" src="./lvbu_cover.jpg" alt="三国吕布传" />
     <div class="hero-badge">天一独播 · 史诗巨制</div>
-    <div class="hero-seal serif">无双战神</div>
-    <div class="hero-art serif">三国吕布传</div>
     <h2 class="serif">三国吕布传</h2>
     <p>虎牢关前战群雄 · 乱世枭雄传奇 | 全集高清上线</p>
     <div class="hero-actions">
@@ -661,9 +682,9 @@
     <!-- 唯一已上线剧集 -->
     <div class="drama-card" onclick="handleWatch()">
       <div class="poster live">
+        <img class="poster-img" src="./lvbu_cover.jpg" alt="三国吕布传" />
+        <div class="poster-overlay"></div>
         <span class="tag-vip" id="cardVipTag">VIP 10元</span>
-        <div class="poster-title-art serif">三国<br>吕布传</div>
-        <div class="poster-sub">乱世无双 · 典藏版</div>
         <span class="tag-ep">全集</span>
       </div>
       <div class="drama-name">三国吕布传</div>
