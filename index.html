@@ -789,10 +789,10 @@
       <source src="./ep1.mp4" type="video/mp4" />
       您的浏览器不支持视频播放
     </video>
-    <div style="font-size:13px;color:#c7b99e;">选集播放（当前已更新第 1 集）</div>
+    <div style="font-size:13px;color:#c7b99e;">选集播放（已更新至第 2 集）</div>
     <div class="ep-list">
       <button class="ep-btn active" onclick="selectEp(this,1)">第1集</button>
-      <button class="ep-btn" onclick="selectEp(this,2)">第2集·待更</button>
+      <button class="ep-btn" onclick="selectEp(this,2)">第2集</button>
       <button class="ep-btn" onclick="selectEp(this,3)">第3集·待更</button>
       <button class="ep-btn" onclick="selectEp(this,4)">第4集·待更</button>
       <button class="ep-btn" onclick="selectEp(this,5)">第5集·待更</button>
@@ -849,13 +849,19 @@
   }
 
   function selectEp(btn, num) {
-    if (num !== 1) {
+    if (num > 2) {
       showToast("第 " + num + " 集正在制作更新中，敬请期待");
       return;
     }
     document.querySelectorAll(".ep-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     document.getElementById("epNum").innerText = num;
+    const v = document.getElementById("epVideo");
+    if (v) {
+      v.src = "./ep" + num + ".mp4";
+      v.load();
+      v.play().catch(() => {});
+    }
   }
 
   function showToast(msg) {
