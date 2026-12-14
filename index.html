@@ -784,11 +784,11 @@
       <h4 class="serif" style="color:#ffe3a3">正在播放：《三国吕布传》第 <span id="epNum">1</span> 集</h4>
       <button class="close-btn" onclick="closePlayerModal()">×</button>
     </div>
-    <video id="epVideo" controls playsinline webkit-playsinline preload="metadata" poster="./lvbu_cover.jpg"
-           style="width:100%;aspect-ratio:16/9;border-radius:10px;background:#000;margin-bottom:12px;border:1px solid rgba(230,190,112,0.25);">
-      <source src="./ep1.mp4" type="video/mp4" />
+    <video id="epVideo" src="./ep1.mp4" controls playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5" preload="auto" poster="./lvbu_cover.jpg"
+           style="width:100%;aspect-ratio:16/9;border-radius:10px;background:#000;margin-bottom:8px;border:1px solid rgba(230,190,112,0.25);">
       您的浏览器不支持视频播放
     </video>
+    <div id="videoStatus" style="font-size:11.5px;color:#9b8f7a;margin-bottom:8px;">如加载较慢，请稍候几秒缓冲</div>
     <div style="font-size:13px;color:#c7b99e;">选集播放（已更新至第 2 集）</div>
     <div class="ep-list">
       <button class="ep-btn active" onclick="selectEp(this,1)">第1集</button>
@@ -823,6 +823,11 @@
   function handleWatch() {
     if (FREE_MODE || isVip) {
       document.getElementById("playerModal").classList.add("show");
+      const v = document.getElementById("epVideo");
+      if (v) {
+        if (!v.getAttribute("src")) v.src = "./ep1.mp4";
+        v.load();
+      }
     } else {
       openPayModal();
     }
